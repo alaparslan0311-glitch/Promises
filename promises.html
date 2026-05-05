@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Javascript Promises</h2>
+<p id="demo"></p>
+
+<script>
+function myDisplayer(some) {
+  document.getElementById("demo").innerHTML = some;
+}
+
+function sum(a, b) {
+  var result = a + b;
+  myDisplayer(result);
+}
+
+// 1. Fixed variable name (removed space)
+// 2. Capitalized 'Promise' constructor
+let myPromise = new Promise(function(myResolve, myReject) {
+  let x = 0; // Change this to 5 to trigger the error state
+
+  if (x == 0) {
+    myResolve("OK");
+  } else {
+    myReject("Error");
+  }
+});
+
+// 3. Used the correct variable name 'myPromise'
+myPromise.then(
+  function(value) { 
+    sum(5, 5); 
+  }, 
+  function(error) { 
+    myDisplayer(error); // 4. Fixed call to display the error string directly
+  }
+);
+</script>
+
+</body>
+</html>
